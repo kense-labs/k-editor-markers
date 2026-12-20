@@ -1,7 +1,7 @@
 namespace editor_markers;
 
 import std;
-import .internal.core;
+import .internal.editor_markers_core;
 
 struct MarkerLayer {
     version: i64 = 1,
@@ -28,7 +28,7 @@ fn attach_marker(layer: MarkerLayer&, doc_ver: i64, start: i64, end: i64, severi
     if doc_ver != layer.version {
         return AttachResult { ok: false, rc: 1, total: layer.total, errors: layer.errors };
     }
-    if start < 0 || end < start || end > layer.doc_len || !core::valid_severity(severity) {
+    if start < 0 || end < start || end > layer.doc_len || !editor_markers_core::valid_severity(severity) {
         return AttachResult { ok: false, rc: 2, total: layer.total, errors: layer.errors };
     }
     layer.total += 1;
