@@ -1,6 +1,6 @@
 # k-editor-markers
 
-K1276 · 诊断标记层 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1276 · 诊断标记层 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 诊断波浪线标记层，校验文档版本与起止范围后挂载错误/警告标记并统计各级别诊断计数。
 
@@ -11,7 +11,7 @@ K1276 · 诊断标记层 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import editor_markers;`：
 
 ```sh
-k add kense-labs/k-editor-markers --version "^0.1.0"
+k add kense-labs/k-editor-markers --version "^0.1.1"
 k lock
 k audit
 ```
