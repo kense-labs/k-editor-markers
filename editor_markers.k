@@ -17,14 +17,14 @@ struct AttachResult {
     errors: i64  = 0,
 }
 
-fn markers_diagnostic(rc: i64) -> const u8[:] {
+inline fn markers_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "stale_marker_version"; }
     if rc == 2 { return "invalid_marker_span_or_severity"; }
     return "unknown_error";
 }
 
-fn attach_marker(layer: MarkerLayer&, doc_ver: i64, start: i64, end: i64, severity: i64) -> AttachResult {
+inline fn attach_marker(layer: MarkerLayer&, doc_ver: i64, start: i64, end: i64, severity: i64) -> AttachResult {
     if doc_ver != layer.version {
         return AttachResult { ok: false, rc: 1, total: layer.total, errors: layer.errors };
     }
